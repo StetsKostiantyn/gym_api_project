@@ -1,0 +1,69 @@
+@page
+@model GymManagementAPI.Pages.Workouts.CreateModel
+@{
+    ViewData["Title"] = "Schedule Workout";
+}
+
+<div class="page-header">
+    <div>
+        <h1>Schedule New Workout</h1>
+        <p>Create a new workout session</p>
+    </div>
+    <a href="/Workouts" class="btn btn-secondary">← Back to List</a>
+</div>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+<div class="card">
+    <form method="post">
+        <div class="form-row">
+            <div class="form-group">
+                <label asp-for="Workout.MemberId">Member ID *</label>
+                <input asp-for="Workout.MemberId" type="number" class="form-control" required placeholder="1" />
+                <div class="text-muted">Enter the member's ID</div>
+            </div>
+            <div class="form-group">
+                <label asp-for="Workout.TrainerId">Trainer ID (Optional)</label>
+                <input asp-for="Workout.TrainerId" type="number" class="form-control" placeholder="1" />
+                <div class="text-muted">Leave empty if no trainer assigned</div>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label asp-for="Workout.WorkoutDate">Workout Date *</label>
+                <input asp-for="Workout.WorkoutDate" type="date" class="form-control" required />
+                <div class="text-muted">Date cannot be in the past</div>
+            </div>
+            <div class="form-group">
+                <label asp-for="Workout.StartTime">Start Time *</label>
+                <input asp-for="Workout.StartTime" type="time" class="form-control" required />
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label asp-for="Workout.DurationMinutes">Duration (minutes) *</label>
+                <input asp-for="Workout.DurationMinutes" type="number" min="15" max="180" class="form-control" required />
+                <div class="text-muted">Between 15 and 180 minutes</div>
+            </div>
+            <div class="form-group">
+                <label asp-for="Workout.WorkoutType">Workout Type *</label>
+                <input asp-for="Workout.WorkoutType" class="form-control" required placeholder="Strength Training" />
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Workout.Notes">Notes</label>
+            <textarea asp-for="Workout.Notes" class="form-control" rows="3" placeholder="Additional notes or instructions..."></textarea>
+        </div>
+
+        <div class="form-group" style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border);">
+            <button type="submit" class="btn btn-success">Schedule Workout</button>
+            <a href="/Workouts" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,86 @@
+@page "/Members"
+@model GymManagementAPI.Pages.Members.IndexModel
+@{
+    ViewData["Title"] = "Members";
+}
+
+<div class="page-header">
+    <div>
+        <h1>Members</h1>
+        <p>Manage gym members and their memberships</p>
+    </div>
+    <a href="/Members/Create" class="btn btn-success">+ Add New Member</a>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+@if (Model.Members.Any())
+{
+    <div class="table">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Membership</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var member in Model.Members)
+                {
+                    <tr>
+                        <td>@member.Id</td>
+                        <td><strong>@member.FirstName</strong></td>
+                        <td>@member.LastName</td>
+                        <td>@member.Email</td>
+                        <td>@member.Phone</td>
+                        <td><span class="badge badge-primary">@member.MembershipType</span></td>
+                        <td>
+                            @if (member.IsActive)
+                            {
+                                <span class="badge badge-success">Active</span>
+                            }
+                            else
+                            {
+                                <span class="badge badge-danger">Inactive</span>
+                            }
+                        </td>
+                        <td>
+                            <div class="actions">
+                                <a href="/Members/Edit?id=@member.Id" class="btn btn-sm btn-primary">Edit</a>
+                                <form method="post" asp-page-handler="Delete" asp-route-id="@member.Id" style="display: inline;" asp-antiforgery="false">
+                                    <button type="submit" class="btn btn-sm btn-danger" 
+                                            onclick="return confirmDelete('Delete member @member.FirstName @member.LastName?')">
+                                        Delete
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <div class="empty-state">
+        <div class="empty-state-icon">👥</div>
+        <h3>No Members Found</h3>
+        <p>Get started by adding your first gym member</p>
+        <a href="/Members/Create" class="btn btn-primary">Add Member</a>
+    </div>
+}

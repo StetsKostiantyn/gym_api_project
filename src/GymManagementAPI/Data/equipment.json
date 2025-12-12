@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1,
+    "name": "Treadmill",
+    "equipmentType": "Cardio",
+    "brand": "ProWorkout",
+    "purchaseDate": "2004-01-01T00:00:00",
+    "status": 2,
+    "lastMaintenanceDate": "2025-11-12T00:00:00",
+    "location": "Main Gym Floor"
+  },
+  {
+    "id": 2,
+    "name": "treadmill super",
+    "equipmentType": "cardio",
+    "brand": "gym",
+    "purchaseDate": "2025-11-08T00:00:00",
+    "status": 0,
+    "lastMaintenanceDate": null,
+    "location": "main gym"
+  }
+]

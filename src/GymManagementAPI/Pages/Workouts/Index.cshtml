@@ -1,0 +1,77 @@
+@page "/Workouts"
+@model GymManagementAPI.Pages.Workouts.IndexModel
+@{
+    ViewData["Title"] = "Workouts";
+}
+
+<div class="page-header">
+    <div>
+        <h1>Workouts</h1>
+        <p>Schedule and manage workout sessions</p>
+    </div>
+    <a href="/Workouts/Create" class="btn btn-success">+ Schedule New Workout</a>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+@if (Model.Workouts.Any())
+{
+    <div class="table">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Member ID</th>
+                    <th>Trainer ID</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Duration</th>
+                    <th>Type</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var workout in Model.Workouts)
+                {
+                    <tr>
+                        <td>@workout.Id</td>
+                        <td>@workout.MemberId</td>
+                        <td>@(workout.TrainerId?.ToString() ?? "-")</td>
+                        <td>@workout.WorkoutDate.ToString("MMM dd, yyyy")</td>
+                        <td>@workout.StartTime</td>
+                        <td>@workout.DurationMinutes min</td>
+                        <td>@workout.WorkoutType</td>
+                        <td>
+                            <div class="actions">
+                                <a href="/Workouts/Edit?id=@workout.Id" class="btn btn-sm btn-primary">Edit</a>
+                                <form method="post" asp-page-handler="Delete" asp-route-id="@workout.Id" style="display: inline;" asp-antiforgery="false">
+                                    <button type="submit" class="btn btn-sm btn-danger" 
+                                            onclick="return confirmDelete('Delete this workout?')">
+                                        Delete
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <div class="empty-state">
+        <div class="empty-state-icon">📅</div>
+        <h3>No Workouts Scheduled</h3>
+        <p>Schedule your first workout session</p>
+        <a href="/Workouts/Create" class="btn btn-primary">Schedule Workout</a>
+    </div>
+}

@@ -1,0 +1,13 @@
+[
+  {
+    "id": 1,
+    "firstName": "Olena",
+    "lastName": "Petrenko",
+    "email": "olena-trainer234@gmail.com",
+    "phone": "\u002B380970914455",
+    "specialization": "Strength Training",
+    "experienceYears": 5,
+    "hireDate": "2025-12-08T09:47:41.9534743+02:00",
+    "isActive": true
+  }
+]

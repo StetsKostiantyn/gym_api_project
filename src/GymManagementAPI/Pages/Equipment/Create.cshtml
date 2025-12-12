@@ -1,0 +1,56 @@
+@page
+@model GymManagementAPI.Pages.Equipment.CreateModel
+@{
+    ViewData["Title"] = "Add Equipment";
+}
+
+<div class="page-header">
+    <div>
+        <h1>Add New Equipment</h1>
+        <p>Register new gym equipment</p>
+    </div>
+    <a href="/Equipment" class="btn btn-secondary">← Back to List</a>
+</div>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+<div class="card">
+    <form method="post">
+        <div class="form-row">
+            <div class="form-group">
+                <label asp-for="Equipment.Name">Equipment Name *</label>
+                <input asp-for="Equipment.Name" class="form-control" required placeholder="Treadmill" />
+            </div>
+            <div class="form-group">
+                <label asp-for="Equipment.EquipmentType">Equipment Type *</label>
+                <input asp-for="Equipment.EquipmentType" class="form-control" required placeholder="Cardio" />
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label asp-for="Equipment.Brand">Brand *</label>
+                <input asp-for="Equipment.Brand" class="form-control" required placeholder="ProForm" />
+            </div>
+            <div class="form-group">
+                <label asp-for="Equipment.PurchaseDate">Purchase Date *</label>
+                <input asp-for="Equipment.PurchaseDate" type="date" class="form-control" required />
+                <div class="text-muted">Date cannot be in the future</div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Equipment.Location">Location *</label>
+            <input asp-for="Equipment.Location" class="form-control" required placeholder="Main Gym Floor" />
+            <div class="text-muted">Where the equipment is located</div>
+        </div>
+
+        <div class="form-group" style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border);">
+            <button type="submit" class="btn btn-success">Add Equipment</button>
+            <a href="/Equipment" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>

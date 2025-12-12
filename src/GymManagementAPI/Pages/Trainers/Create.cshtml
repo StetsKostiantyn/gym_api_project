@@ -1,0 +1,62 @@
+@page
+@model GymManagementAPI.Pages.Trainers.CreateModel
+@{
+    ViewData["Title"] = "Add New Trainer";
+}
+
+<div class="page-header">
+    <div>
+        <h1>Add New Trainer</h1>
+        <p>Register a new trainer</p>
+    </div>
+    <a href="/Trainers" class="btn btn-secondary">← Back to List</a>
+</div>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+<div class="card">
+    <form method="post">
+        <div class="form-row">
+            <div class="form-group">
+                <label asp-for="Trainer.FirstName">First Name *</label>
+                <input asp-for="Trainer.FirstName" class="form-control" required placeholder="John" />
+            </div>
+            <div class="form-group">
+                <label asp-for="Trainer.LastName">Last Name *</label>
+                <input asp-for="Trainer.LastName" class="form-control" required placeholder="Smith" />
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label asp-for="Trainer.Email">Email Address *</label>
+                <input asp-for="Trainer.Email" type="email" class="form-control" required placeholder="trainer@example.com" />
+            </div>
+            <div class="form-group">
+                <label asp-for="Trainer.Phone">Phone Number *</label>
+                <input asp-for="Trainer.Phone" class="form-control" required placeholder="+1234567890" />
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label asp-for="Trainer.Specialization">Specialization *</label>
+                <input asp-for="Trainer.Specialization" class="form-control" required placeholder="Strength Training" />
+                <div class="text-muted">e.g., Strength Training, Cardio, Yoga, etc.</div>
+            </div>
+            <div class="form-group">
+                <label asp-for="Trainer.ExperienceYears">Years of Experience *</label>
+                <input asp-for="Trainer.ExperienceYears" type="number" min="0" max="50" class="form-control" required />
+                <div class="text-muted">0-50 years</div>
+            </div>
+        </div>
+
+        <div class="form-group" style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border);">
+            <button type="submit" class="btn btn-success">Create Trainer</button>
+            <a href="/Trainers" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>

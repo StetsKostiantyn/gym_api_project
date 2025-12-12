@@ -1,0 +1,91 @@
+@page "/Equipment"
+@model GymManagementAPI.Pages.Equipment.IndexModel
+@{
+    ViewData["Title"] = "Equipment";
+}
+
+<div class="page-header">
+    <div>
+        <h1>Equipment</h1>
+        <p>Manage gym equipment and track maintenance</p>
+    </div>
+    <a href="/Equipment/Create" class="btn btn-success">+ Add New Equipment</a>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+@if (Model.EquipmentList.Any())
+{
+    <div class="table">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Brand</th>
+                    <th>Status</th>
+                    <th>Location</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var equipment in Model.EquipmentList)
+                {
+                    <tr>
+                        <td>@equipment.Id</td>
+                        <td><strong>@equipment.Name</strong></td>
+                        <td>@equipment.EquipmentType</td>
+                        <td>@equipment.Brand</td>
+                        <td>
+                            @switch (equipment.Status)
+                            {
+                                case GymManagementAPI.Models.EquipmentStatus.Available:
+                                    <span class="badge badge-success">Available</span>
+                                    break;
+                                case GymManagementAPI.Models.EquipmentStatus.InUse:
+                                    <span class="badge badge-warning">In Use</span>
+                                    break;
+                                case GymManagementAPI.Models.EquipmentStatus.Maintenance:
+                                    <span class="badge badge-info">Maintenance</span>
+                                    break;
+                                case GymManagementAPI.Models.EquipmentStatus.OutOfOrder:
+                                    <span class="badge badge-danger">Out of Order</span>
+                                    break;
+                            }
+                        </td>
+                        <td>@equipment.Location</td>
+                        <td>
+                            <div class="actions">
+                                <a href="/Equipment/Edit?id=@equipment.Id" class="btn btn-sm btn-primary">Edit</a>
+                                <form method="post" asp-page-handler="Delete" asp-route-id="@equipment.Id" style="display: inline;" asp-antiforgery="false">
+                                    <button type="submit" class="btn btn-sm btn-danger" 
+                                            onclick="return confirmDelete('Delete equipment @equipment.Name?')">
+                                        Delete
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <div class="empty-state">
+        <div class="empty-state-icon">🏃</div>
+        <h3>No Equipment Found</h3>
+        <p>Add your first equipment item</p>
+        <a href="/Equipment/Create" class="btn btn-primary">Add Equipment</a>
+    </div>
+}

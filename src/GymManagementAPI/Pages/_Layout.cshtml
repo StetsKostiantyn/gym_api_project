@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Gym Management</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <a class="navbar-brand" href="/">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6.5 6.5h11v11h-11z"/>
+                        <path d="M6.5 6.5l5.5 5.5M12 12l5.5-5.5M12 12l-5.5 5.5M12 12l5.5 5.5"/>
+                    </svg>
+                    <span>Gym Management</span>
+                </a>
+                <ul class="navbar-nav">
+                    <li><a href="/" class="@(ViewContext.RouteData.Values["Page"]?.ToString() == "/Index" ? "active" : "")">Dashboard</a></li>
+                    <li><a href="/Members" class="@(ViewContext.RouteData.Values["Page"]?.ToString()?.Contains("/Members") == true ? "active" : "")">Members</a></li>
+                    <li><a href="/Trainers" class="@(ViewContext.RouteData.Values["Page"]?.ToString()?.Contains("/Trainers") == true ? "active" : "")">Trainers</a></li>
+                    <li><a href="/Workouts" class="@(ViewContext.RouteData.Values["Page"]?.ToString()?.Contains("/Workouts") == true ? "active" : "")">Workouts</a></li>
+                    <li><a href="/Equipment" class="@(ViewContext.RouteData.Values["Page"]?.ToString()?.Contains("/Equipment") == true ? "active" : "")">Equipment</a></li>
+                    <li><a href="/swagger" target="_blank">API Docs</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <div class="container">
+            @RenderBody()
+        </div>
+    </main>
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Gym Management System. All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="~/js/site.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
